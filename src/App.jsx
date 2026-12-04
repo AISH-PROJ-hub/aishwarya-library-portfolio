@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, Award, BookOpen, BriefcaseBusiness,
   ChevronRight, Download, ExternalLink, GraduationCap,
-  Mail, Menu, X, Trophy, CalendarDays,
+  Cpu, FolderKanban, Home, Mail, Menu, Trophy, UserRound, Users, X, CalendarDays,
 } from 'lucide-react'
 import './App.css'
 
@@ -141,6 +141,7 @@ const certifications = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('top')
   const [selectedProject, setSelectedProject] = useState(null)
   const projectRef = useRef(null)
   const modalCloseRef = useRef(null)
@@ -184,6 +185,21 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver((entries) => {
+      const activeEntry = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((first, second) => Math.abs(first.boundingClientRect.top - window.innerHeight * 0.3) - Math.abs(second.boundingClientRect.top - window.innerHeight * 0.3))[0]
+
+      if (activeEntry) setActiveSection(activeEntry.target.id)
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 })
+
+    document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   const closeProject = () => setSelectedProject(null)
   const openProject = (project) => {
     lastFocusedRef.current = document.activeElement
@@ -209,10 +225,11 @@ function App() {
   }
 
   const nav = [
-    ['Home','top'], ['About','about'], ['Projects','projects'], ['Experience','experience'],
-    ['Technical Skills','skills'], ['Education','education'], ['Achievements','achievements'],
-    ['Publications','publications'], ['Certifications','certifications'],
-    ['Leadership & Activities','leadership'], ['Contact','contact'],
+    ['Home','top',Home], ['About','about',UserRound], ['Projects','projects',FolderKanban],
+    ['Experience','experience',BriefcaseBusiness], ['Technical Skills','skills',Cpu],
+    ['Education','education',GraduationCap], ['Achievements','achievements',Trophy],
+    ['Publications','publications',BookOpen], ['Certifications','certifications',Award],
+    ['Leadership & Activities','leadership',Users], ['Contact','contact',Mail],
   ]
 
   return (
@@ -221,20 +238,24 @@ function App() {
         <div className="opening-panel opening-panel-left" />
         <div className="opening-panel opening-panel-right" />
         <span className="opening-seam" />
-        <span className="opening-mark">A</span>
+        <span className="opening-mark">AR</span>
       </div>
       <header className="nav-shell">
         <nav className="nav" aria-label="Primary navigation">
           <a className="brand" href="#top" aria-label="Aishwarya portfolio home">
-            <span className="brand-mark">A</span>
+            <span className="brand-mark">AR</span>
             <span>Aishwarya R S</span>
           </a>
           <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">
             {menuOpen ? <X /> : <Menu />}
           </button>
           <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
-            {nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
-            <button className="nav-resume" onClick={() => { setMenuOpen(false); downloadResume() }}><Download size={15} /> Download Resume</button>
+            {nav.map(([label, id, Icon]) => (
+              <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'page' : undefined} onClick={() => { setMenuOpen(false); setActiveSection(id) }}>
+                <Icon size={16} aria-hidden="true" /><span>{label}</span>
+              </a>
+            ))}
+            <button className="nav-resume" aria-label="Download Resume" onClick={() => { setMenuOpen(false); downloadResume() }}><Download size={15} aria-hidden="true" /><span>Download Resume</span></button>
           </div>
         </nav>
       </header>
