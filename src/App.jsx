@@ -378,14 +378,31 @@ function App() {
 
         <section className="section" id="skills" aria-labelledby="skills-heading">
           <div className="section-heading reveal"><div><p className="section-kicker">Capabilities</p><h2 id="skills-heading">Technical Skills</h2></div></div>
-          <div className="skill-grid">
-            {skillGroups.map(([name,, skills], index) => (
-              <article className="skill-card reveal" data-index={String(index + 1).padStart(2, '0')} key={name}>
-                <p className="skill-card-code">DOMAIN / {String(index + 1).padStart(2, '0')}</p>
-                <h3>{name}</h3>
-                <div className="tag-row">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
-              </article>
-            ))}
+          <div className="skills-console">
+            <div className="skills-summary reveal">
+              <p className="skills-summary-kicker">Technical domains</p>
+              <strong className="skills-summary-count">{String(skillGroups.length).padStart(2, '0')}</strong>
+              <p className="skills-summary-label">Skill areas</p>
+              <div className="skills-summary-rule" aria-hidden="true"><span /></div>
+              <div className="skills-summary-footer"><span>ENGINEERING TOOLKIT</span><span>01-{String(skillGroups.length).padStart(2, '0')}</span></div>
+            </div>
+            <div className="skills-matrix">
+              {skillGroups.map(([name,, skills], index) => (
+                <article className="skill-row reveal" key={name}>
+                  <div className="skill-row-index" aria-hidden="true">
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <i />
+                  </div>
+                  <div className="skill-row-content">
+                    <div className="skill-row-heading">
+                      <h3>{name}</h3>
+                      <span>{String(skills.length).padStart(2, '0')} SKILLS</span>
+                    </div>
+                    <div className="tag-row">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

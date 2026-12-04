@@ -569,65 +569,60 @@ section[id] { scroll-margin-top: 88px; }
 .timeline-top time { display: flex; align-items: flex-start; gap: 6px; color: var(--silver); font-family: var(--font-condensed); font-size: 13px; white-space: nowrap; }
 .timeline-card > p { margin: 14px 0; color: var(--silver); font-size: 13px; line-height: 1.7; }
 .project-name { display: inline-block; margin-top: 10px; padding: 5px 8px; color: var(--candle); border-left: 2px solid var(--gold); background: rgba(198, 161, 91, .06); font-family: var(--font-condensed); font-size: 13px; text-transform: uppercase; }
-.skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.skill-card {
-  min-height: 178px;
+.skills-console { display: grid; grid-template-columns: minmax(210px, .7fr) minmax(0, 2fr); align-items: stretch; gap: clamp(20px, 3.5vw, 46px); }
+.skills-summary {
+  min-height: 100%;
   position: relative;
   overflow: hidden;
-  padding: 22px;
-  border: 1px solid rgba(85, 217, 244, .2);
-  border-radius: 3px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border: 1px solid rgba(85, 217, 244, .24);
   background:
-    linear-gradient(135deg, rgba(11, 34, 49, .88), rgba(7, 13, 22, .97)),
-    repeating-linear-gradient(0deg, transparent 0 23px, rgba(85, 217, 244, .025) 24px);
-  transition: transform .25s, border-color .25s;
+    radial-gradient(ellipse at 78% 18%, rgba(85, 217, 244, .14), transparent 38%),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(85, 217, 244, .035) 32px),
+    linear-gradient(145deg, rgba(12, 37, 53, .9), rgba(6, 14, 23, .98));
 }
-.skill-card::before {
+.skills-summary::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 22px;
-  width: 46px;
+  left: 25px;
+  width: 58px;
   height: 2px;
-  background: var(--gold);
-  box-shadow: 0 0 12px rgba(85, 217, 244, .45);
-  transition: width .3s ease;
+  background: var(--candle);
+  box-shadow: 0 0 16px rgba(85, 217, 244, .45);
 }
-.skill-card::after {
-  content: attr(data-index);
+.skills-summary::after {
+  content: "";
   position: absolute;
-  top: 15px;
-  right: 18px;
-  color: rgba(85, 217, 244, .34);
-  font: 600 20px var(--font-condensed);
+  right: -57px;
+  bottom: -57px;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(85, 217, 244, .2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 17px rgba(85, 217, 244, .025), 0 0 0 34px rgba(85, 217, 244, .02);
 }
-.skill-card:hover { transform: translateY(-4px); border-color: rgba(85, 217, 244, .5); }
-.skill-card:hover::before { width: calc(100% - 44px); }
-.skill-card-code {
-  margin: 2px 0 13px;
-  color: var(--gold);
-  font: 600 12px var(--font-condensed);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.skill-card h3 {
-  margin: 0 0 16px;
-  padding: 0 28px 11px 0;
-  color: var(--parchment);
-  border-bottom: 1px solid rgba(85, 217, 244, .13);
-  font: 700 19px var(--font-condensed);
-  letter-spacing: .035em;
-}
-.skill-card .tag-row { gap: 6px; }
-.skill-card .tag-row span {
-  padding: 5px 7px;
-  color: #c1e3ec;
-  border: 1px solid rgba(85, 217, 244, .16);
-  border-radius: 2px;
-  background: rgba(5, 15, 23, .62);
-  font: 500 12px var(--font-condensed);
-  text-transform: uppercase;
-}
+.skills-summary-kicker { margin: 0; color: var(--candle); font: 700 11px var(--font-condensed); letter-spacing: .13em; text-transform: uppercase; }
+.skills-summary-count { margin: 12px 0 0; color: var(--parchment); font: 400 clamp(88px, 11vw, 142px)/.8 var(--font-display); letter-spacing: -.025em; }
+.skills-summary-label { margin: 12px 0 0; color: #b7cbd4; font: 600 16px var(--font-condensed); letter-spacing: .12em; text-transform: uppercase; }
+.skills-summary-rule { width: 100%; height: 1px; position: relative; margin: 29px 0 13px; background: rgba(85, 217, 244, .22); }
+.skills-summary-rule span { width: 36%; height: 1px; position: absolute; top: 0; left: 0; background: var(--candle); box-shadow: 0 0 10px rgba(85, 217, 244, .5); }
+.skills-summary-footer { width: 100%; display: flex; justify-content: space-between; gap: 8px; color: #91aab3; font: 600 10px var(--font-condensed); letter-spacing: .08em; }
+.skills-matrix { border-top: 1px solid rgba(85, 217, 244, .2); }
+.skill-row { display: grid; grid-template-columns: 39px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-bottom: 1px solid rgba(85, 217, 244, .16); transition: background .2s ease; }
+.skill-row:hover { background: linear-gradient(90deg, rgba(85, 217, 244, .06), transparent 78%); }
+.skill-row-index { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--candle); font: 600 15px var(--font-condensed); }
+.skill-row-index i { width: 8px; height: 8px; border: 1px solid var(--candle); border-radius: 50%; background: #07121b; box-shadow: 0 0 11px rgba(85, 217, 244, .35); }
+.skill-row-content { min-width: 0; }
+.skill-row-heading { min-height: 23px; margin-bottom: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.skill-row-heading h3 { margin: 0; color: var(--parchment); font: 700 19px/1.15 var(--font-condensed); letter-spacing: .035em; text-transform: uppercase; }
+.skill-row-heading > span { flex: none; color: #698b97; font: 600 10px var(--font-condensed); letter-spacing: .08em; }
+.skill-row .tag-row { gap: 6px; }
+.skill-row .tag-row span { padding: 5px 8px; color: #c1e3ec; border: 1px solid rgba(85, 217, 244, .16); border-radius: 2px; background: rgba(5, 15, 23, .62); font: 500 11px var(--font-condensed); text-transform: uppercase; }
 .education-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .education-list article { display: grid; grid-template-columns: 50px 1fr; gap: 15px; padding: 22px; border: 1px solid rgba(85, 217, 244, .16); border-radius: 4px; background: rgba(10, 30, 44, .58); }
 .education-icon { width: 44px; height: 44px; display: grid; place-items: center; color: var(--gold); border: 1px solid rgba(198, 161, 91, .35); border-radius: 50%; }
@@ -733,13 +728,19 @@ footer a { display: flex; align-items: center; gap: 7px; color: var(--gold); fon
   .hero-inner { grid-template-columns: minmax(0, 1fr) 250px; gap: 25px; }
   .portrait-wrap { width: 250px; }
   .portrait { height: 330px; }
-  .skill-grid, .cert-grid { grid-template-columns: repeat(2, 1fr); }
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 901px) {
   body { padding-left: 104px; }
 }
 @media (max-width: 900px) {
   body { padding-left: 0; }
+  .skills-console { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .skills-summary { min-height: 0; padding: 14px 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; gap: 3px 18px; }
+  .skills-summary-kicker { grid-column: 2; grid-row: 1; align-self: end; }
+  .skills-summary-count { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: clamp(54px, 9vw, 76px); }
+  .skills-summary-label { grid-column: 2; grid-row: 2; margin: 0; align-self: start; }
+  .skills-summary-rule, .skills-summary-footer { display: none; }
   .nav-shell {
     inset: 0 0 auto;
     width: auto;
@@ -836,9 +837,14 @@ footer a { display: flex; align-items: center; gap: 7px; color: var(--gold); fon
   .timeline-top { display: block; }
   .timeline-top h3 { font-size: 18px; }
   .timeline-top time { margin-top: 10px; }
-  .skill-grid, .achievement-grid, .publication-grid, .cert-grid, .activity-grid, .modal-grid { grid-template-columns: 1fr; }
+  .achievement-grid, .publication-grid, .cert-grid, .activity-grid, .modal-grid { grid-template-columns: 1fr; }
   .education-list { grid-template-columns: 1fr; }
-  .skill-card { min-height: 0; padding: 19px; }
+  .skills-summary { padding: 13px 15px; }
+  .skill-row { grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 15px 0; }
+  .skill-row-heading { gap: 7px; }
+  .skill-row-heading h3 { font-size: 17px; }
+  .skill-row-heading > span { font-size: 9px; }
+  .skill-row .tag-row span { padding: 5px 7px; font-size: 10px; }
   .achievement-grid article { min-height: 170px; }
   .publication-grid article { min-height: 0; padding: 22px; }
   .cert-grid article { min-height: 95px; }
