@@ -303,10 +303,10 @@ function App() {
                 <a className="button secondary social-link" href="https://github.com/AISH-PROJ-hub" target="_blank" rel="noreferrer"><ExternalLink size={16} /> GitHub</a>
               </div>
             </div>
-            <div className="portrait-wrap" aria-label="Aishwarya R S profile placeholder">
+            <div className="portrait-wrap">
               <div className="portrait-ring"></div>
               <div className="portrait">
-                <img src={`${import.meta.env.BASE_URL}profile.jpg`} alt="Portrait of Aishwarya R S" onError={(event) => { event.currentTarget.style.display = 'none'; event.currentTarget.nextElementSibling.style.display = 'grid' }} />
+                <img src={`${import.meta.env.BASE_URL}profile.png`} alt="Portrait of Aishwarya R S" onError={(event) => { event.currentTarget.style.display = 'none'; event.currentTarget.nextElementSibling.style.display = 'grid' }} />
                 <div className="portrait-placeholder"><span>AR</span><small>Profile photo</small></div>
               </div>
               <div className="folio">Engineering Portfolio · 2026</div>

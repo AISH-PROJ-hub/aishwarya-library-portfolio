@@ -341,7 +341,16 @@
   background: linear-gradient(145deg, #12293a, #080f18);
   box-shadow: 0 28px 80px rgba(0, 0, 0, .55), 0 0 54px rgba(0, 191, 226, .15);
 }
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.88) contrast(1.04) brightness(.93); }
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 11, 18, .04), transparent 44%, rgba(6, 11, 18, .2)),
+    linear-gradient(135deg, rgba(0, 191, 226, .08), transparent 56%);
+}
 .portrait-placeholder {
   width: 100%;
   height: 100%;
