@@ -218,7 +218,7 @@
 .holo-points { filter: drop-shadow(0 0 8px #61ddf3); animation: point-pulse 3s ease-in-out infinite alternate; }
 .hero-inner {
   width: min(1200px, 91%);
-  margin: 72px auto 0;
+  margin: 18px auto 0;
   position: relative;
   z-index: 2;
   display: grid;
