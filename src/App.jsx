@@ -142,9 +142,11 @@ const certifications = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('top')
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
   const modalCloseRef = useRef(null)
   const lastFocusedRef = useRef(null)
+  const activeProject = projects[activeProjectIndex]
 
   useEffect(() => {
     const onKey = (event) => { if (event.key === 'Escape') setSelectedProject(null) }
@@ -330,21 +332,40 @@ function App() {
 
         <section className="section" id="projects" aria-labelledby="projects-heading">
           <div className="section-heading reveal"><div><p className="section-kicker">Selected Work</p><h2 id="projects-heading">Projects</h2></div></div>
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <article className="project-card reveal" key={project.title}>
-                <button className="project-open" onClick={() => openProject(project)} aria-label={`View details for ${project.title}`}>
-                  <div className={`project-art art-${index % 7}`}><span>{String(index + 1).padStart(2,'0')}</span><ProjectIllustration index={index % 7} /></div>
-                  <div className="project-content">
-                    <div className="card-meta"><span>{project.category}</span><span>{project.status}</span></div>
-                    <h3>{project.title}</h3>
-                    <p>{project.subtitle}</p>
-                    <div className="tag-row">{project.technologies.slice(0,3).map(tag => <span key={tag}>{tag}</span>)}</div>
-                    <span className="details-link">View Details <ChevronRight size={16} /></span>
-                  </div>
+          <div className="project-explorer">
+            <div className="project-picker" role="group" aria-label="Choose a project">
+              {projects.map((project, index) => (
+                <button
+                  className="project-picker-item reveal"
+                  type="button"
+                  key={project.title}
+                  style={{ '--delay': `${index * 55}ms` }}
+                  aria-pressed={activeProjectIndex === index}
+                  onClick={() => setActiveProjectIndex(index)}
+                >
+                  <span className="project-picker-number">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="project-picker-copy"><strong>{project.title}</strong><small>{project.category}</small></span>
+                  <ChevronRight size={17} aria-hidden="true" />
                 </button>
-              </article>
-            ))}
+              ))}
+            </div>
+            <article className="project-showcase reveal" aria-live="polite">
+              <div className={`project-art art-${activeProjectIndex}`}>
+                <span>{String(activeProjectIndex + 1).padStart(2, '0')}</span>
+                <ProjectIllustration index={activeProjectIndex} />
+              </div>
+              <div className="project-showcase-content">
+                <div className="card-meta"><span>{activeProject.category}</span><span>{activeProject.status}</span></div>
+                <p className="project-showcase-code">PROJECT / {String(activeProjectIndex + 1).padStart(2, '0')}</p>
+                <h3>{activeProject.title}</h3>
+                <p className="project-showcase-subtitle">{activeProject.subtitle}</p>
+                <p className="project-showcase-description">{activeProject.description}</p>
+                <div className="tag-row">{activeProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+                <button className="details-link" type="button" onClick={() => openProject(activeProject)}>
+                  View Details <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </article>
           </div>
         </section>
 
