@@ -130,8 +130,10 @@ function App() {
   }
 
   const nav = [
-    ['Projects','projects'], ['Journey','experience'], ['Skills','skills'],
-    ['Education','education'], ['Achievements','achievements'], ['Publications','publications'], ['Contact','contact'],
+    ['Home','top'], ['About','about'], ['Projects','projects'], ['Experience','experience'],
+    ['Technical Skills','skills'], ['Education','education'], ['Achievements','achievements'],
+    ['Publications','publications'], ['Certifications','certifications'],
+    ['Leadership & Activities','leadership'], ['Contact','contact'],
   ]
 
   return (
@@ -147,17 +149,45 @@ function App() {
           </button>
           <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
             {nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
-            <button className="nav-resume" onClick={() => { setMenuOpen(false); downloadResume() }}><Download size={15} /> Resume</button>
+            <button className="nav-resume" onClick={() => { setMenuOpen(false); downloadResume() }}><Download size={15} /> Download Resume</button>
           </div>
         </nav>
       </header>
 
       <main>
         <section className="hero" id="top">
+          <h2 className="sr-only">Home</h2>
+          <div className="library-shelves shelf-left" aria-hidden="true" />
+          <div className="library-shelves shelf-right" aria-hidden="true" />
+          <svg className="mountain-scene" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="mountain-fill" x1="0" x2="0.8" y1="0" y2="1">
+                <stop offset="0" stopColor="#526579" stopOpacity=".5" />
+                <stop offset="1" stopColor="#13251f" stopOpacity=".06" />
+              </linearGradient>
+              <linearGradient id="ridge-fill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="#1c352c" stopOpacity=".8" />
+                <stop offset="1" stopColor="#080b10" stopOpacity=".95" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#mountain-fill)" d="M520 820 725 456l86 114 155-302 106 174 163-274 98 144 128-103 139 225v386Z" />
+            <path fill="#d8d6c9" fillOpacity=".22" d="m966 268 46 174-47-51-38 31Zm269-100 71 140-68-42-42 41Zm226 51 59 105-69-30-35 42Z" />
+            <path fill="url(#ridge-fill)" d="m600 820 202-245 108 95 161-182 109 118 174-166 246 238v142Z" />
+            <path fill="#07100d" fillOpacity=".88" d="M0 620q136-108 279 1 98-78 199-10 135-122 268-8 168-75 287 3 127-102 269-10 142-88 298 17v207H0Z" />
+            <g fill="#f4d58a" opacity=".55">
+              <circle cx="991" cy="633" r="2" /><circle cx="1128" cy="604" r="2" />
+              <circle cx="1268" cy="655" r="2" /><circle cx="1412" cy="618" r="2" />
+              <circle cx="1054" cy="681" r="1.5" /><circle cx="1347" cy="689" r="1.5" />
+            </g>
+            <g className="distant-flight" fill="#060a0c">
+              <path d="M1120 282q17-6 28-23 4 15 16 22 17-17 37-22-9 19-25 31 16 8 34 8-20 13-40 5-11 13-30 15 8 8 20 12-24 2-38-11-15 4-28-3 15-6 24-16-12-5-18-18 10 5 20 0Z" />
+              <path d="M1322 348q12-4 20-16 3 11 12 16 12-12 26-15-6 13-18 22 12 5 24 5-14 9-28 4-8 9-21 11 6 6 14 8-17 2-27-8-11 3-20-2 11-4 17-12-9-3-13-13 7 4 14 0Z" />
+            </g>
+          </svg>
           <div className="dust" aria-hidden="true">{[...Array(18)].map((_, i) => <i key={i} style={{ '--i': i, '--left': `${5 + i * 5}%`, '--top': `${8 + (i * 37) % 76}%` }} />)}</div>
           <div className="hero-inner">
             <div className="hero-copy">
-              <p className="eyebrow"><span className="live-dot" /> Electronics & Communication Engineering</p>
+              <p className="eyebrow"><span className="live-dot" /> Electronics & Communication Engineering Student</p>
               <h1>Aishwarya <span>R S</span></h1>
               <p className="hero-subtitle">Embedded Systems <b>•</b> IoT <b>•</b> AI <b>•</b> Data Analytics <b>•</b> VLSI</p>
               <p className="hero-intro">Engineering connected systems and data-driven solutions at the intersection of hardware, intelligence, and real-world impact.</p>
@@ -165,8 +195,8 @@ function App() {
               <div className="hero-actions">
                 <a className="button primary" href="#projects">View Projects <ArrowDown size={17} /></a>
                 <button className="button secondary" onClick={downloadResume}><Download size={17} /> Download Resume</button>
-                <a className="icon-button" href="https://www.linkedin.com/in/aishu1601" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><ExternalLink /></a>
-                <a className="icon-button" href="https://github.com/AISH-PROJ-hub" target="_blank" rel="noreferrer" aria-label="GitHub profile"><ExternalLink /></a>
+                <a className="button secondary social-link" href="https://www.linkedin.com/in/aishu1601" target="_blank" rel="noreferrer"><ExternalLink size={16} /> LinkedIn</a>
+                <a className="button secondary social-link" href="https://github.com/AISH-PROJ-hub" target="_blank" rel="noreferrer"><ExternalLink size={16} /> GitHub</a>
               </div>
             </div>
             <div className="portrait-wrap" aria-label="Aishwarya R S profile placeholder">
@@ -188,7 +218,7 @@ function App() {
           ))}
         </section>
 
-        <section className="section profile-section" aria-labelledby="profile-heading">
+        <section className="section profile-section" id="about" aria-labelledby="profile-heading">
           <div className="manuscript reveal">
             <div className="section-kicker"><BookOpen size={16} /> Professional Profile</div>
             <h2 id="profile-heading">About</h2>
@@ -198,7 +228,7 @@ function App() {
 
         <section className="section" id="projects" aria-labelledby="projects-heading">
           <div className="section-heading reveal">
-            <div><p className="section-kicker">Selected Work</p><h2 id="projects-heading">Featured Projects</h2></div>
+            <div><p className="section-kicker">Selected Work</p><h2 id="projects-heading">Projects</h2></div>
             <div className="carousel-controls">
               <button onClick={() => scrollProjects(-1)} aria-label="Previous projects"><ArrowLeft /></button>
               <button onClick={() => scrollProjects(1)} aria-label="Next projects"><ArrowRight /></button>
@@ -223,7 +253,7 @@ function App() {
         </section>
 
         <section className="section" id="experience" aria-labelledby="experience-heading">
-          <div className="section-heading reveal"><div><p className="section-kicker">Internships & Industry</p><h2 id="experience-heading">Engineering Journey</h2></div></div>
+          <div className="section-heading reveal"><div><p className="section-kicker">Internships & Industry</p><h2 id="experience-heading">Experience</h2></div></div>
           <div className="timeline">
             {experience.map((item) => (
               <article className="timeline-item reveal" key={`${item.company}-${item.period}`}>
@@ -282,14 +312,14 @@ function App() {
           </div>
         </section>
 
-        <section className="section" aria-labelledby="certifications-heading">
+        <section className="section" id="certifications" aria-labelledby="certifications-heading">
           <div className="section-heading"><div><p className="section-kicker">Learning Record</p><h2 id="certifications-heading">Certifications</h2></div></div>
           <div className="cert-grid">
             {certifications.map(([issuer,name,date], index) => <article className="reveal" key={name} style={{ '--delay': `${(index % 3) * 70}ms` }}><Award /><div><span>{issuer}</span><h3>{name}</h3><time>{date}</time></div></article>)}
           </div>
         </section>
 
-        <section className="section split-section" aria-labelledby="leadership-heading">
+        <section className="section split-section" id="leadership" aria-labelledby="leadership-heading">
           <div>
             <p className="section-kicker">Community</p><h2 id="leadership-heading">Leadership & Activities</h2>
             <div className="activity-grid">
@@ -303,14 +333,14 @@ function App() {
 
         <section className="contact" id="contact" aria-labelledby="contact-heading">
           <div className="contact-inner reveal">
-            <p className="section-kicker">Start a Conversation</p>
-            <h2 id="contact-heading">Let’s build something meaningful.</h2>
-            <p>Open to internships, engineering opportunities, and academic collaborations.</p>
+            <p className="section-kicker">Contact</p>
+            <h2 id="contact-heading">Contact</h2>
+            <p>Let’s build something meaningful. Open to internships, engineering opportunities, and academic collaborations.</p>
             <div className="contact-actions">
-              <a className="button primary" href="mailto:aishu50116@gmail.com"><Mail size={17} /> Email Me</a>
+              <a className="button primary" href="mailto:aishu50116@gmail.com"><Mail size={17} /> Contact Me</a>
               <a className="button secondary" href="https://www.linkedin.com/in/aishu1601" target="_blank" rel="noreferrer"><ExternalLink size={17} /> LinkedIn</a>
               <a className="button secondary" href="https://github.com/AISH-PROJ-hub" target="_blank" rel="noreferrer"><ExternalLink size={17} /> GitHub</a>
-              <button className="button secondary" onClick={downloadResume}><Download size={17} /> Resume</button>
+              <button className="button secondary" onClick={downloadResume}><Download size={17} /> Download Resume</button>
             </div>
             <div className="contact-meta"><a href="mailto:aishu50116@gmail.com">aishu50116@gmail.com</a><span>Hosur, Tamil Nadu</span></div>
           </div>
