@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowDown, ArrowLeft, ArrowRight, Award, BookOpen, BriefcaseBusiness,
+  ArrowDown, ArrowRight, Award, BookOpen, BriefcaseBusiness,
   ChevronRight, Download, ExternalLink, GraduationCap,
   Cpu, FolderKanban, Home, Mail, Menu, Trophy, UserRound, Users, X, CalendarDays,
 } from 'lucide-react'
@@ -143,7 +143,6 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('top')
   const [selectedProject, setSelectedProject] = useState(null)
-  const projectRef = useRef(null)
   const modalCloseRef = useRef(null)
   const lastFocusedRef = useRef(null)
 
@@ -218,10 +217,6 @@ function App() {
     } catch {
       window.alert('Resume PDF is not available yet. Please add public/resume.pdf.')
     }
-  }
-
-  const scrollProjects = (direction) => {
-    projectRef.current?.scrollBy({ left: direction * 340, behavior: 'smooth' })
   }
 
   const nav = [
@@ -334,14 +329,8 @@ function App() {
         </section>
 
         <section className="section" id="projects" aria-labelledby="projects-heading">
-          <div className="section-heading reveal">
-            <div><p className="section-kicker">Selected Work</p><h2 id="projects-heading">Projects</h2></div>
-            <div className="carousel-controls">
-              <button onClick={() => scrollProjects(-1)} aria-label="Previous projects"><ArrowLeft /></button>
-              <button onClick={() => scrollProjects(1)} aria-label="Next projects"><ArrowRight /></button>
-            </div>
-          </div>
-          <div className="project-carousel" ref={projectRef}>
+          <div className="section-heading reveal"><div><p className="section-kicker">Selected Work</p><h2 id="projects-heading">Projects</h2></div></div>
+          <div className="project-grid">
             {projects.map((project, index) => (
               <article className="project-card reveal" key={project.title}>
                 <button className="project-open" onClick={() => openProject(project)} aria-label={`View details for ${project.title}`}>
