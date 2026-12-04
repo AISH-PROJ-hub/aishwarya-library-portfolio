@@ -6,14 +6,24 @@ import {
 } from 'lucide-react'
 import './App.css'
 
+function GitHubMark({ size = 16 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.85 10.91.57.1.78-.25.78-.55v-2.1c-3.19.69-3.86-1.36-3.86-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.67 1.25 3.32.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.07 11.07 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.04.78 2.1v3.11c0 .3.21.65.79.54A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  )
+}
+
+const githubProfileUrl = 'https://github.com/AISH-PROJ-hub'
+
 const projects = [
-  { title: 'ORVEXA', subtitle: 'Accident Detection & Evidence Management', category: 'AI / Computer Vision', status: 'Final Year Project – Ongoing', description: 'A system designed to detect road accidents, identify vehicles, and manage digital evidence using computer vision and AI technologies.', technologies: ['Python','YOLOv8','OpenCV','ANPR / OCR','FastAPI','PostgreSQL'], features: ['Accident detection','Vehicle identification','Automated evidence management','ANPR verification'], contribution: ['System design','Accident detection','Vehicle identification','ANPR integration','Verification','Evidence management'], problem: 'Road accident evidence is often fragmented and difficult to verify quickly.' },
-  { title: 'METROFLOW', subtitle: 'Metro Analytics & Crowd Management', category: 'Data Analytics', status: 'Completed', description: 'A data analytics project focused on understanding metro passenger trends and supporting improved scheduling and crowd management.', technologies: ['Python','Pandas','NumPy','Matplotlib','VS Code','Git','GitHub'], features: ['Passenger trend analysis','Scheduling insights','Exploratory visualization','Crowd management support'], contribution: ['Data collection','Data preprocessing','Exploratory data analysis','Data visualization','Documentation','Backend planning'], problem: 'Metro operators need clearer passenger trend insights for scheduling and crowd planning.' },
-  { title: 'AI Medical Detection', subtitle: 'Brain Tumor & Fracture Detection', category: 'Deep Learning', status: 'Completed', description: 'A CNN-based medical image classification project designed to identify tumor and fracture-related patterns in medical images.', technologies: ['Python','TensorFlow','Keras','OpenCV','NumPy','Matplotlib'], features: ['Medical image preprocessing','CNN classification','Model evaluation','Result visualization'], contribution: ['Dataset preparation','Image preprocessing','Model training','Evaluation and visualization'], problem: 'Medical image screening can benefit from a consistent, automated pattern recognition assistant.', githubUrl: 'https://github.com/AISH-PROJ-hub/AI-Medical-Detection-System' },
-  { title: 'AquaVolt', subtitle: 'Water & Energy Monitoring', category: 'IoT / Embedded', status: 'Completed', description: 'An IoT-based water and energy monitoring system using embedded hardware and sensors for resource-use insights.', technologies: ['ESP32','Arduino','Embedded C','IoT Sensors','Blynk','ThingSpeak'], features: ['Water monitoring','Energy monitoring','Sensor data collection','IoT dashboard','AI-assisted recommendations'], contribution: ['System integration','Sensor interfacing','Dashboard planning','Data monitoring'], problem: 'Resource consumption is difficult to monitor without continuous sensor-based measurement.' },
-  { title: 'RFID Security System', subtitle: 'Anti-Theft Monitoring', category: 'Embedded Security', status: 'Completed', description: 'An Arduino-based security system using RFID authentication and ultrasonic sensing with radar-style monitoring.', technologies: ['Arduino Uno','RFID','Ultrasonic Sensor','Processing IDE'], features: ['RFID authentication','Object detection','Security monitoring','Radar visualization'], contribution: ['Hardware integration','Authentication logic','Sensor monitoring','Visualization'], problem: 'Small-scale secured spaces need simple, low-cost authentication and object detection.' },
-  { title: 'Smart Agriculture', subtitle: 'Environmental Monitoring', category: 'IoT / Sensors', status: 'Completed', description: 'An IoT-based agriculture system that collects environmental and soil-related data for monitoring.', technologies: ['ESP32','NPK Sensor','Rain Sensor','DHT11'], features: ['Soil nutrient sensing','Rain detection','Temperature and humidity monitoring','Environmental data collection'], contribution: ['Sensor selection','Data acquisition','Hardware integration','Monitoring design'], problem: 'Agricultural decisions benefit from continuous environmental and soil measurements.' },
-  { title: 'IoT Home Automation', subtitle: 'Proteus Simulation Prototype', category: 'Embedded Systems', status: 'Completed', description: 'A home automation prototype designed and simulated with embedded systems and circuit simulation tools.', technologies: ['Arduino Uno','Embedded C','Proteus'], features: ['Device control','Circuit simulation','Embedded control logic','Automation prototype'], contribution: ['Circuit design','Embedded programming','Simulation','Testing'], problem: 'A reliable virtual prototype helps validate home automation circuits before hardware deployment.' },
+  { title: 'ORVEXA', subtitle: 'Accident Detection & Evidence Management', category: 'AI / Computer Vision', status: 'Final Year Project – Ongoing', description: 'A system designed to detect road accidents, identify vehicles, and manage digital evidence using computer vision and AI technologies.', technologies: ['Python','YOLOv8','OpenCV','ANPR / OCR','FastAPI','PostgreSQL'], features: ['Accident detection','Vehicle identification','Automated evidence management','ANPR verification'], contribution: ['System design','Accident detection','Vehicle identification','ANPR integration','Verification','Evidence management'], problem: 'Road accident evidence is often fragmented and difficult to verify quickly.', githubUrl: githubProfileUrl },
+  { title: 'METROFLOW', subtitle: 'Metro Analytics & Crowd Management', category: 'Data Analytics', status: 'Completed', description: 'A data analytics project focused on understanding metro passenger trends and supporting improved scheduling and crowd management.', technologies: ['Python','Pandas','NumPy','Matplotlib','VS Code','Git','GitHub'], features: ['Passenger trend analysis','Scheduling insights','Exploratory visualization','Crowd management support'], contribution: ['Data collection','Data preprocessing','Exploratory data analysis','Data visualization','Documentation','Backend planning'], problem: 'Metro operators need clearer passenger trend insights for scheduling and crowd planning.', githubUrl: githubProfileUrl },
+  { title: 'AI Medical Detection', subtitle: 'Brain Tumor & Fracture Detection', category: 'Deep Learning', status: 'Completed', description: 'A CNN-based medical image classification project designed to identify tumor and fracture-related patterns in medical images.', technologies: ['Python','TensorFlow','Keras','OpenCV','NumPy','Matplotlib'], features: ['Medical image preprocessing','CNN classification','Model evaluation','Result visualization'], contribution: ['Dataset preparation','Image preprocessing','Model training','Evaluation and visualization'], problem: 'Medical image screening can benefit from a consistent, automated pattern recognition assistant.', githubUrl: githubProfileUrl },
+  { title: 'AquaVolt', subtitle: 'Water & Energy Monitoring', category: 'IoT / Embedded', status: 'Completed', description: 'An IoT-based water and energy monitoring system using embedded hardware and sensors for resource-use insights.', technologies: ['ESP32','Arduino','Embedded C','IoT Sensors','Blynk','ThingSpeak'], features: ['Water monitoring','Energy monitoring','Sensor data collection','IoT dashboard','AI-assisted recommendations'], contribution: ['System integration','Sensor interfacing','Dashboard planning','Data monitoring'], problem: 'Resource consumption is difficult to monitor without continuous sensor-based measurement.', githubUrl: githubProfileUrl },
+  { title: 'RFID Security System', subtitle: 'Anti-Theft Monitoring', category: 'Embedded Security', status: 'Completed', description: 'An Arduino-based security system using RFID authentication and ultrasonic sensing with radar-style monitoring.', technologies: ['Arduino Uno','RFID','Ultrasonic Sensor','Processing IDE'], features: ['RFID authentication','Object detection','Security monitoring','Radar visualization'], contribution: ['Hardware integration','Authentication logic','Sensor monitoring','Visualization'], problem: 'Small-scale secured spaces need simple, low-cost authentication and object detection.', githubUrl: githubProfileUrl },
+  { title: 'Smart Agriculture', subtitle: 'Environmental Monitoring', category: 'IoT / Sensors', status: 'Completed', description: 'An IoT-based agriculture system that collects environmental and soil-related data for monitoring.', technologies: ['ESP32','NPK Sensor','Rain Sensor','DHT11'], features: ['Soil nutrient sensing','Rain detection','Temperature and humidity monitoring','Environmental data collection'], contribution: ['Sensor selection','Data acquisition','Hardware integration','Monitoring design'], problem: 'Agricultural decisions benefit from continuous environmental and soil measurements.', githubUrl: githubProfileUrl },
+  { title: 'IoT Home Automation', subtitle: 'Proteus Simulation Prototype', category: 'Embedded Systems', status: 'Completed', description: 'A home automation prototype designed and simulated with embedded systems and circuit simulation tools.', technologies: ['Arduino Uno','Embedded C','Proteus'], features: ['Device control','Circuit simulation','Embedded control logic','Automation prototype'], contribution: ['Circuit design','Embedded programming','Simulation','Testing'], problem: 'A reliable virtual prototype helps validate home automation circuits before hardware deployment.', githubUrl: githubProfileUrl },
 ]
 
 function ProjectIllustration({ index }) {
@@ -289,6 +299,12 @@ function App() {
             </g>
           </svg>
           <div className="dust" aria-hidden="true">{[...Array(18)].map((_, i) => <i key={i} style={{ '--i': i, '--left': `${5 + i * 5}%`, '--top': `${8 + (i * 37) % 76}%` }} />)}</div>
+          <div className="hero-circuit" aria-hidden="true" />
+          <div className="hero-console" aria-label="Engineering portfolio status labels">
+            <span className="console-identity"><span className="console-mark">AR</span><span>ENGINEERING PORTFOLIO</span></span>
+            <span className="console-status"><i aria-hidden="true" /> SYSTEM STATUS <b>PORTFOLIO</b></span>
+            <span className="console-projects">LIVE PROJECTS <b>{String(projects.length).padStart(2, '0')}</b></span>
+          </div>
           <div className="hero-inner">
             <div className="hero-copy">
               <p className="eyebrow"><span className="live-dot" /> Electronics & Communication Engineering Student</p>
@@ -375,9 +391,16 @@ function App() {
                 <p className="project-showcase-subtitle">{activeProject.subtitle}</p>
                 <p className="project-showcase-description">{activeProject.description}</p>
                 <div className="tag-row">{activeProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
-                <button className="details-link" type="button" onClick={() => openProject(activeProject)}>
-                  View Details <ChevronRight size={16} aria-hidden="true" />
-                </button>
+                <div className="project-actions">
+                  <button className="details-link" type="button" onClick={() => openProject(activeProject)}>
+                    View Details <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                  {activeProject.githubUrl && (
+                    <a className="button source-link" href={activeProject.githubUrl} target="_blank" rel="noopener noreferrer">
+                      <GitHubMark /> GitHub Profile
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           </div>
@@ -503,8 +526,8 @@ function App() {
             <p className="modal-status">{selectedProject.status}</p>
             {selectedProject.githubUrl && (
               <div className="project-modal-actions">
-                <a className="button secondary" href={selectedProject.githubUrl} target="_blank" rel="noreferrer">
-                  <ExternalLink size={16} aria-hidden="true" /> Visit GitHub
+                <a className="button source-link" href={selectedProject.githubUrl} target="_blank" rel="noopener noreferrer">
+                  <GitHubMark /> GitHub Profile
                 </a>
               </div>
             )}
