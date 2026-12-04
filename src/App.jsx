@@ -138,6 +138,12 @@ function App() {
 
   return (
     <>
+      <div className="page-opening" aria-hidden="true">
+        <div className="opening-panel opening-panel-left" />
+        <div className="opening-panel opening-panel-right" />
+        <span className="opening-seam" />
+        <span className="opening-mark">A</span>
+      </div>
       <header className="nav-shell">
         <nav className="nav" aria-label="Primary navigation">
           <a className="brand" href="#top" aria-label="Aishwarya portfolio home">
