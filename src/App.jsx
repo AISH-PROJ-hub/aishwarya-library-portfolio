@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowDown, ArrowRight, Award, BookOpen, BriefcaseBusiness,
+  ArrowDown, ArrowRight, Award, BookOpen, BrainCircuit, BriefcaseBusiness, CircuitBoard, Code, Cpu,
   ChevronRight, Download, ExternalLink, GraduationCap,
-  Cpu, FolderKanban, Home, Mail, Menu, Trophy, UserRound, Users, X, CalendarDays,
+  FolderKanban, Home, Lightbulb, Mail, Menu, Phone, Trophy, UserRound, Users, Wifi, Wrench, X, CalendarDays,
 } from 'lucide-react'
 import './App.css'
 
@@ -105,6 +105,36 @@ function ProjectIllustration({ index }) {
   </svg>
 }
 
+const projectAwards = {
+  AquaVolt: [
+    { prize: '1ST PRIZE', event: 'PAPER PRESENTATION', venue: "REVIVA'26, GCE Bargur", tier: 'gold' },
+    { prize: '3RD PRIZE', event: 'PROJECT EXHIBITION', venue: "REVIVA'26, GCE Bargur", tier: 'bronze' },
+  ],
+  'AI Medical Detection': [
+    { prize: '1ST PRIZE', event: 'VELONIX 2K25, PMC Tech', tier: 'gold' },
+    { prize: '2ND PRIZE', event: 'PRAGYA2K25, RPSIT Salem', tier: 'silver' },
+  ],
+  'Smart Agriculture': [
+    { prize: '2ND PRIZE', event: 'AGRI 4.0 · NCRPAIDST 2K24, PMC Tech', tier: 'silver' },
+  ],
+}
+
+function ProjectAwardBadges({ projectTitle }) {
+  const awardsForProject = projectAwards[projectTitle]
+  if (!awardsForProject) return null
+
+  return (
+    <div className="project-awards" aria-label="Project awards">
+      {awardsForProject.map((award) => (
+        <div className={`project-award project-award-${award.tier}`} key={`${award.prize}-${award.event}`}>
+          <Trophy size={15} aria-hidden="true" />
+          <span><strong>{award.prize}</strong><small>{award.event}{award.venue && ` · ${award.venue}`}</small></span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const experience = [
   { role: 'Data Analytics Intern', company: 'Infosys Springboard', period: 'July – September 2026', project: 'METROFLOW', text: 'Worked on metro data analysis, passenger trends, scheduling insights, and crowd management using Python-based data analytics.', tech: ['Python','Pandas','Visualization'] },
   { role: 'Industrial Intern', company: 'Enercon Asia Pacific Systems, Hosur', period: 'June – July 2026', text: 'Gained industrial exposure to quality inspection, assembly processes, corona/plasma treaters, transformers, and industrial sensors.', tech: ['Quality Inspection','Sensors','Industrial Systems'] },
@@ -115,12 +145,12 @@ const experience = [
 ]
 
 const skillGroups = [
-  ['Programming','Code2', ['Python','Embedded C','C','C++']],
-  ['Embedded Systems','Cpu', ['ESP32','Arduino','Basic AVR','UART','I2C','SPI','MQTT','Sensor Interfacing','Data Acquisition']],
-  ['AI & Data Analytics','Cpu', ['TensorFlow','Keras','OpenCV','Pandas','NumPy','Matplotlib']],
-  ['IoT','Cpu', ['ThingSpeak','Blynk','IoT Monitoring','Sensor Integration']],
-  ['Tools','Code2', ['MATLAB','Proteus','VS Code','Git','GitHub']],
-  ['Hardware & Engineering','Cpu', ['Hardware Debugging','PCB Inspection','Circuit Testing','Troubleshooting']],
+  { name: 'Programming', description: 'Software foundations for embedded and data-driven projects.', Icon: Code, skills: ['Python','Embedded C','C','C++'] },
+  { name: 'Embedded Systems', description: 'Microcontrollers, communication buses, and sensor integration.', Icon: Cpu, skills: ['ESP32','Arduino','Basic AVR','UART','I2C','SPI','MQTT','Sensor Interfacing','Data Acquisition'] },
+  { name: 'AI & Data Analytics', description: 'Machine-learning frameworks and practical data analysis.', Icon: BrainCircuit, skills: ['TensorFlow','Keras','OpenCV','Pandas','NumPy','Matplotlib'] },
+  { name: 'IoT', description: 'Connected devices, platforms, and remote monitoring.', Icon: Wifi, skills: ['ThingSpeak','Blynk','IoT Monitoring','Sensor Integration'] },
+  { name: 'Tools', description: 'Engineering design, development, and version-control tools.', Icon: Wrench, skills: ['MATLAB','Proteus','VS Code','Git','GitHub'] },
+  { name: 'Hardware & Engineering', description: 'Hands-on inspection, circuit testing, and troubleshooting.', Icon: CircuitBoard, skills: ['Hardware Debugging','PCB Inspection','Circuit Testing','Troubleshooting'] },
 ]
 
 const achievements = [
@@ -339,7 +369,6 @@ function App() {
                   <span><strong>{String(achievements.length).padStart(2, '0')}</strong><small>Achievements</small></span>
                 </div>
               </div>
-              <div className="folio">Engineering Portfolio · 2026</div>
             </div>
           </div>
         </section>
@@ -353,9 +382,8 @@ function App() {
         </section>
 
         <section className="section profile-section" id="about" aria-labelledby="profile-heading">
+          <div className="section-heading reveal"><div><p className="section-kicker">Professional Profile</p><h2 id="profile-heading">About</h2></div></div>
           <div className="manuscript reveal">
-            <div className="section-kicker"><BookOpen size={16} /> Professional Profile</div>
-            <h2 id="profile-heading">About</h2>
             <p>A motivated Electronics and Communication Engineering student with a strong interest in Embedded Systems, IoT, Artificial Intelligence, Data Analytics, and VLSI. Experienced in developing hardware-software integrated projects, sensor-based monitoring systems, and AI-powered applications. Passionate about solving real-world problems through innovative engineering, research, and continuous learning.</p>
           </div>
         </section>
@@ -374,7 +402,11 @@ function App() {
                   onClick={() => setActiveProjectIndex(index)}
                 >
                   <span className="project-picker-number">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="project-picker-copy"><strong>{project.title}</strong><small>{project.category}</small></span>
+                  <span className="project-picker-copy">
+                    <strong>{project.title}</strong>
+                    <small>{project.category}</small>
+                    {projectAwards[project.title] && <span className="project-picker-award"><Trophy size={11} aria-hidden="true" /> {projectAwards[project.title].length} AWARDS</span>}
+                  </span>
                   <ChevronRight size={17} aria-hidden="true" />
                 </button>
               ))}
@@ -388,6 +420,7 @@ function App() {
                 <div className="card-meta"><span>{activeProject.category}</span><span>{activeProject.status}</span></div>
                 <p className="project-showcase-code">PROJECT / {String(activeProjectIndex + 1).padStart(2, '0')}</p>
                 <h3>{activeProject.title}</h3>
+                <ProjectAwardBadges projectTitle={activeProject.title} />
                 <p className="project-showcase-subtitle">{activeProject.subtitle}</p>
                 <p className="project-showcase-description">{activeProject.description}</p>
                 <div className="tag-row">{activeProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
@@ -426,27 +459,17 @@ function App() {
         <section className="section" id="skills" aria-labelledby="skills-heading">
           <div className="section-heading reveal"><div><p className="section-kicker">Capabilities</p><h2 id="skills-heading">Technical Skills</h2></div></div>
           <div className="skills-console">
-            <div className="skills-summary reveal">
-              <p className="skills-summary-kicker">Technical domains</p>
-              <strong className="skills-summary-count">{String(skillGroups.length).padStart(2, '0')}</strong>
-              <p className="skills-summary-label">Skill areas</p>
-              <div className="skills-summary-rule" aria-hidden="true"><span /></div>
-              <div className="skills-summary-footer"><span>ENGINEERING TOOLKIT</span><span>01-{String(skillGroups.length).padStart(2, '0')}</span></div>
-            </div>
-            <div className="skills-matrix">
-              {skillGroups.map(([name,, skills], index) => (
-                <article className="skill-row reveal" key={name}>
-                  <div className="skill-row-index" aria-hidden="true">
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <i />
+            <div className="skills-dashboard">
+              {skillGroups.map(({ name, description, Icon, skills }, index) => (
+                <article className="skill-card reveal" key={name}>
+                  <div className="skill-card-heading">
+                    <span className="skill-card-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="skill-card-icon"><Icon size={20} aria-hidden="true" /></span>
+                    <span className="skill-card-count">{String(skills.length).padStart(2, '0')} SKILLS</span>
                   </div>
-                  <div className="skill-row-content">
-                    <div className="skill-row-heading">
-                      <h3>{name}</h3>
-                      <span>{String(skills.length).padStart(2, '0')} SKILLS</span>
-                    </div>
-                    <div className="tag-row">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
-                  </div>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                  <div className="skill-tags">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
                 </article>
               ))}
             </div>
@@ -488,14 +511,25 @@ function App() {
         </section>
 
         <section className="section" id="leadership" aria-labelledby="leadership-heading">
-          <div>
-            <p className="section-kicker">Community</p><h2 id="leadership-heading">Leadership & Activities</h2>
-            <div className="activity-grid">
-              <article className="reveal"><span>2026 · Google</span><h3>Google Student Ambassador</h3></article>
-              <article className="reveal"><span>December 2023</span><h3>Secretary – LEAD Club</h3><p>Supported student engagement and English-speaking practice through leadership and communication activities.</p></article>
-              <article className="reveal"><span>September 2025 · IIT Bombay</span><h3>National Entrepreneurship Challenge</h3><p>Team Member</p></article>
-              <article className="reveal"><span>Innovation Initiatives</span><h3>TN-IMPACT & TN-WISE</h3><p>Participation in national innovation and women-in-technology initiatives.</p></article>
-            </div>
+          <div className="section-heading reveal"><div><p className="section-kicker">Community</p><h2 id="leadership-heading">Leadership & Activities</h2></div></div>
+          <div className="activity-grid">
+            <article className="activity-card activity-card-featured reveal">
+              <div className="activity-card-top"><span className="activity-icon"><Award size={19} aria-hidden="true" /></span><span className="activity-category">AMBASSADORSHIP</span></div>
+              <h3>Google Student Ambassador</h3><p className="activity-organization">Google · 2026</p>
+            </article>
+            <article className="activity-card activity-card-featured reveal">
+              <div className="activity-card-top"><span className="activity-icon"><Users size={19} aria-hidden="true" /></span><span className="activity-category">STUDENT LEADERSHIP</span></div>
+              <h3>Secretary – LEAD Club</h3><p className="activity-organization">December 2023</p>
+              <p>Supported student engagement and English-speaking practice through leadership and communication activities.</p>
+            </article>
+            <article className="activity-card reveal">
+              <div className="activity-card-top"><span className="activity-icon"><Lightbulb size={19} aria-hidden="true" /></span><span className="activity-category">ENTREPRENEURSHIP</span></div>
+              <h3>National Entrepreneurship Challenge</h3><p className="activity-organization">IIT Bombay · September 2025</p><p>Team Member</p>
+            </article>
+            <article className="activity-card reveal">
+              <div className="activity-card-top"><span className="activity-icon"><CircuitBoard size={19} aria-hidden="true" /></span><span className="activity-category">INNOVATION INITIATIVES</span></div>
+              <h3>TN-IMPACT & TN-WISE</h3><p>Participation in national innovation and women-in-technology initiatives.</p>
+            </article>
           </div>
         </section>
 
@@ -505,12 +539,12 @@ function App() {
             <h2 id="contact-heading">Contact</h2>
             <p>Let’s build something meaningful. Open to internships, engineering opportunities, and academic collaborations.</p>
             <div className="contact-actions">
-              <a className="button primary" href="mailto:aishu50116@gmail.com"><Mail size={17} /> Contact Me</a>
+              <a className="button primary contact-email" href="mailto:aishu50116@gmail.com"><Mail size={17} /> EMAIL</a>
+              <a className="button secondary contact-phone" href="tel:+917904962244"><Phone size={17} /> CONTACT</a>
               <a className="button secondary" href="https://www.linkedin.com/in/aishu1601" target="_blank" rel="noreferrer"><ExternalLink size={17} /> LinkedIn</a>
               <a className="button secondary" href="https://github.com/AISH-PROJ-hub" target="_blank" rel="noreferrer"><ExternalLink size={17} /> GitHub</a>
               <button className="button secondary" onClick={downloadResume}><Download size={17} /> Download Resume</button>
             </div>
-            <div className="contact-meta"><a href="mailto:aishu50116@gmail.com">aishu50116@gmail.com</a><span>Hosur, Tamil Nadu</span></div>
           </div>
         </section>
       </main>
