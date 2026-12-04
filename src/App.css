@@ -169,8 +169,6 @@
 }
 
 .hero {
-  min-height: 900px;
-  padding-bottom: 60px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -504,7 +502,7 @@
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: -28px;
+  margin-top: var(--hero-stats-gap);
   padding-top: 0;
   padding-bottom: 32px;
 }
@@ -841,7 +839,6 @@ footer a { display: flex; align-items: center; gap: 7px; color: var(--gold); fon
   .achievement-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 1280px) {
-  .hero { min-height: 740px; }
   .hero-inner { width: min(1080px, 91%); grid-template-columns: minmax(280px, .85fr) minmax(0, 1.4fr); gap: 24px; }
   .hero-console { width: min(1080px, 91%); }
   .portrait-wrap { width: min(400px, 100%); }
@@ -921,7 +918,7 @@ footer a { display: flex; align-items: center; gap: 7px; color: var(--gold); fon
   .nav-links { top: 64px; }
   .brand { font-size: 14px; }
   .brand-mark { width: 33px; height: 33px; }
-  .hero { min-height: 800px; padding: 68px 0 45px; }
+  .hero { padding: 68px 0 0; }
   .hero-console { width: calc(100% - 36px); min-height: 34px; margin-top: 0; gap: 6px 12px; padding: 5px 8px; font-size: 8px; letter-spacing: .075em; }
   .console-identity, .console-status, .console-projects { gap: 5px; }
   .console-mark { width: 18px; height: 18px; font-size: 11px; }
@@ -945,7 +942,7 @@ footer a { display: flex; align-items: center; gap: 7px; color: var(--gold); fon
   .portrait-placeholder small { font-size: 7px; }
   .folio { display: none; }
   .section { padding: 62px 18px; }
-  .highlights { grid-template-columns: 1fr 1fr; margin-top: -10px; padding: 0 18px 22px; }
+  .highlights { grid-template-columns: 1fr 1fr; margin-top: var(--hero-stats-gap); padding: 0 18px 22px; }
   .highlight-card { min-height: 63px; padding: 12px; gap: 9px; border-bottom: 1px solid rgba(198, 161, 91, .12); }
   .highlight-card:nth-child(2) { border-right: 0; border-radius: 0 4px 0 0; }
   .highlight-card:nth-child(3) { border-bottom: 0; border-radius: 0 0 0 4px; }

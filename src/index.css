@@ -17,6 +17,7 @@
   --candle: #a2edfa;
   --silver: #a8bdc9;
   --amber: #e5a152;
+  --hero-stats-gap: 16px;
 }
 
 * { box-sizing: border-box; }
