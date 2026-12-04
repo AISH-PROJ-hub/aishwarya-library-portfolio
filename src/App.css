@@ -465,7 +465,8 @@ section[id] { scroll-margin-top: 88px; }
 }
 .art-6::before { width: 166px; height: 92px; border-radius: 48px; transform: rotate(-25deg); }
 .project-open:hover .project-art::before { border-color: rgba(85, 217, 244, .48); }
-.project-art svg { position: relative; z-index: 1; width: 54px; height: 54px; color: var(--candle); filter: drop-shadow(0 0 18px rgba(85, 217, 244, .32)); }
+.project-art svg { position: relative; z-index: 1; width: 132px; height: 100px; color: var(--candle); filter: drop-shadow(0 0 14px rgba(85, 217, 244, .32)); transition: transform .35s ease, filter .35s ease; }
+.project-open:hover .project-art svg { transform: translateY(-3px) scale(1.04); filter: drop-shadow(0 0 20px rgba(85, 217, 244, .5)); }
 .project-art span { position: absolute; z-index: 1; top: 13px; right: 15px; color: rgba(217, 242, 248, .43); font: 22px "Space Grotesk", sans-serif; }
 .art-1 { background: linear-gradient(145deg, #10243a, #08111d); }
 .art-2 { background: linear-gradient(145deg, #122e40, #090f19); }
@@ -667,6 +668,7 @@ footer a { display: flex; align-items: center; gap: 7px; color: var(--gold); tex
   .project-carousel { grid-auto-columns: 82%; gap: 11px; margin-right: -18px; padding-right: 18px; }
   .project-card { min-height: 418px; }
   .project-art { height: 185px; }
+  .project-art svg { width: 118px; height: 92px; }
   .timeline { padding-left: 12px; }
   .timeline-item { grid-template-columns: 36px 1fr; gap: 9px; }
   .timeline-marker { width: 32px; height: 32px; margin-left: -11px; }

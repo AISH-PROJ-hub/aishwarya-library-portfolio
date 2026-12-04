@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, Award, BookOpen, BriefcaseBusiness,
   ChevronRight, Download, ExternalLink, GraduationCap,
-  Mail, Menu, X, Cpu, Trophy, CalendarDays,
+  Mail, Menu, X, Trophy, CalendarDays,
 } from 'lucide-react'
 import './App.css'
 
@@ -15,6 +15,85 @@ const projects = [
   { title: 'Smart Agriculture', subtitle: 'Environmental Monitoring', category: 'IoT / Sensors', status: 'Completed', description: 'An IoT-based agriculture system that collects environmental and soil-related data for monitoring.', technologies: ['ESP32','NPK Sensor','Rain Sensor','DHT11'], features: ['Soil nutrient sensing','Rain detection','Temperature and humidity monitoring','Environmental data collection'], contribution: ['Sensor selection','Data acquisition','Hardware integration','Monitoring design'], problem: 'Agricultural decisions benefit from continuous environmental and soil measurements.' },
   { title: 'IoT Home Automation', subtitle: 'Proteus Simulation Prototype', category: 'Embedded Systems', status: 'Completed', description: 'A home automation prototype designed and simulated with embedded systems and circuit simulation tools.', technologies: ['Arduino Uno','Embedded C','Proteus'], features: ['Device control','Circuit simulation','Embedded control logic','Automation prototype'], contribution: ['Circuit design','Embedded programming','Simulation','Testing'], problem: 'A reliable virtual prototype helps validate home automation circuits before hardware deployment.' },
 ]
+
+function ProjectIllustration({ index }) {
+  const svgProps = {
+    viewBox: '0 0 160 120',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 2,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': true,
+    focusable: 'false',
+  }
+
+  if (index === 0) {
+    return <svg {...svgProps}>
+      <path d="M18 98h124M33 84V70l12-5 12-22h47l15 22 10 5v14" />
+      <path d="m60 65 7-14h28l9 14M42 70h78v20H42zM51 88v5m60-5v5" />
+      <circle cx="57" cy="82" r="5" /><circle cx="105" cy="82" r="5" />
+      <path d="M72 29V17h16v12M80 8v9M66 22h6m16 0h6M29 36v-9h9m84 0h9v9" strokeOpacity=".7" />
+      <path d="M25 42h18m74 0h18" strokeDasharray="3 5" />
+    </svg>
+  }
+
+  if (index === 1) {
+    return <svg {...svgProps}>
+      <path d="M54 23h52a9 9 0 0 1 9 9v54a9 9 0 0 1-9 9H54a9 9 0 0 1-9-9V32a9 9 0 0 1 9-9Z" />
+      <path d="M45 68h70M55 31h50v26H55zM59 78h8m26 0h8M56 96v7m48-7v7" />
+      <path d="M21 91V67h10v24m7 0V52h10m73 39V61h10v30m7 0V44h10" strokeOpacity=".68" />
+      <path d="m21 48 18-9 18 8 19-17 20 9 17-11" />
+      <circle cx="39" cy="39" r="2" /><circle cx="76" cy="30" r="2" /><circle cx="96" cy="39" r="2" /><circle cx="113" cy="28" r="2" />
+    </svg>
+  }
+
+  if (index === 2) {
+    return <svg {...svgProps}>
+      <path d="M77 26c-13-10-29-2-29 12-12 5-13 22-4 29-8 12 0 27 13 27 4 13 19 16 28 7 11 8 25 3 27-9 14-4 17-20 8-29 8-13-1-28-14-29-5-13-21-16-29-8Z" />
+      <path d="M79 25v70m-18-53c9 0 12 7 12 14m-21 2c8-3 15 1 17 8m-8 20c6-1 10-5 12-11m25-31c-8 0-12 7-12 14m21 2c-8-3-15 1-17 8m8 20c-6-1-10-5-12-11" />
+      <path d="M119 23h17v17m-95 0V23h17m61 73h17V79M41 79v17h17" strokeOpacity=".7" />
+      <path d="M125 49v14m-7-7h14" strokeWidth="3" />
+    </svg>
+  }
+
+  if (index === 3) {
+    return <svg {...svgProps}>
+      <path d="M80 15C71 31 52 50 52 69a28 28 0 0 0 56 0c0-19-19-38-28-54Z" />
+      <path d="m84 47-13 20h12l-7 19 20-26H84l7-13Z" />
+      <path d="M25 91c9-6 18-6 27 0s18 6 27 0 18-6 27 0 18 6 29 0M37 103c8-5 16-5 24 0m38 0c8-5 16-5 24 0" />
+      <circle cx="39" cy="40" r="4" /><circle cx="122" cy="36" r="4" />
+      <path d="M39 44v13m-5-8h10m78-9v13m-5-8h10" strokeOpacity=".72" />
+    </svg>
+  }
+
+  if (index === 4) {
+    return <svg {...svgProps}>
+      <path d="M80 15 119 30v28c0 23-16 38-39 49C57 96 41 81 41 58V30l39-15Z" />
+      <rect x="65" y="52" width="30" height="25" rx="4" />
+      <path d="M72 52v-7a8 8 0 0 1 16 0v7m-8 10v7m-43-36c-9 8-9 20 0 28m-8-36c-15 13-15 32 0 45m78-37c9 8 9 20 0 28m8-36c15 13 15 32 0 45" />
+      <circle cx="80" cy="68" r="2" fill="currentColor" />
+    </svg>
+  }
+
+  if (index === 5) {
+    return <svg {...svgProps}>
+      <path d="M80 100V53m0 22C66 75 55 66 52 52c15-1 26 6 28 23Zm0-13c2-17 15-27 31-25-3 15-14 25-31 25Z" />
+      <path d="M80 54c-8-15-3-29 10-39 10 13 8 27-10 39Zm-31 53h62m-54-9h46m-37-9h28" />
+      <path d="M31 35c8-8 18-8 26 0m46 4c7-8 17-8 25 0" strokeOpacity=".7" />
+      <circle cx="42" cy="28" r="2" fill="currentColor" /><circle cx="118" cy="27" r="2" fill="currentColor" />
+    </svg>
+  }
+
+  return <svg {...svgProps}>
+    <path d="m29 55 51-39 51 39v50H29V55Z" />
+    <path d="M68 105V74h24v31M43 63h17v16H43zM100 63h17v16h-17z" />
+    <path d="M80 16V7m-8 9h16M15 68H7v-9m138 9h8v-9M15 88H7v9m138-9h8v9" />
+    <circle cx="80" cy="59" r="7" />
+    <path d="M80 52V36m-7 23H52m35 0h21" strokeDasharray="3 4" />
+    <circle cx="52" cy="59" r="2" fill="currentColor" /><circle cx="108" cy="59" r="2" fill="currentColor" />
+  </svg>
+}
 
 const experience = [
   { role: 'Data Analytics Intern', company: 'Infosys Springboard', period: 'July – September 2026', project: 'METROFLOW', text: 'Worked on metro data analysis, passenger trends, scheduling insights, and crowd management using Python-based data analytics.', tech: ['Python','Pandas','Visualization'] },
@@ -245,7 +324,7 @@ function App() {
             {projects.map((project, index) => (
               <article className="project-card reveal" key={project.title}>
                 <button className="project-open" onClick={() => openProject(project)} aria-label={`View details for ${project.title}`}>
-                  <div className={`project-art art-${index % 7}`}><span>{String(index + 1).padStart(2,'0')}</span><Cpu /></div>
+                  <div className={`project-art art-${index % 7}`}><span>{String(index + 1).padStart(2,'0')}</span><ProjectIllustration index={index % 7} /></div>
                   <div className="project-content">
                     <div className="card-meta"><span>{project.category}</span><span>{project.status}</span></div>
                     <h3>{project.title}</h3>
