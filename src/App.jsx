@@ -358,8 +358,9 @@ function App() {
         <section className="section" id="skills" aria-labelledby="skills-heading">
           <div className="section-heading reveal"><div><p className="section-kicker">Capabilities</p><h2 id="skills-heading">Technical Skills</h2></div></div>
           <div className="skill-grid">
-            {skillGroups.map(([name,, skills]) => (
-              <article className="skill-card reveal" key={name}>
+            {skillGroups.map(([name,, skills], index) => (
+              <article className="skill-card reveal" data-index={String(index + 1).padStart(2, '0')} key={name}>
+                <p className="skill-card-code">DOMAIN / {String(index + 1).padStart(2, '0')}</p>
                 <h3>{name}</h3>
                 <div className="tag-row">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
               </article>
