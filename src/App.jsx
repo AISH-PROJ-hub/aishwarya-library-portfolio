@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, Award, BookOpen, BriefcaseBusiness,
-  ChevronRight, Code2, Download, ExternalLink, GraduationCap,
+  ChevronRight, Download, ExternalLink, GraduationCap,
   Mail, Menu, X, Cpu, Trophy, CalendarDays,
 } from 'lucide-react'
 import './App.css'
@@ -64,6 +64,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState(null)
   const projectRef = useRef(null)
+  const modalCloseRef = useRef(null)
+  const lastFocusedRef = useRef(null)
 
   useEffect(() => {
     const onKey = (event) => { if (event.key === 'Escape') setSelectedProject(null) }
@@ -72,8 +74,42 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = selectedProject ? 'hidden' : ''
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden'
+      modalCloseRef.current?.focus()
+    } else {
+      document.body.style.overflow = ''
+      lastFocusedRef.current?.focus()
+      lastFocusedRef.current = null
+    }
+    return () => { document.body.style.overflow = '' }
   }, [selectedProject])
+
+  useEffect(() => {
+    const elements = document.querySelectorAll('.reveal')
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          currentObserver.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' })
+
+    elements.forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
+
+  const closeProject = () => setSelectedProject(null)
+  const openProject = (project) => {
+    lastFocusedRef.current = document.activeElement
+    setSelectedProject(project)
+  }
 
   const downloadResume = async () => {
     const url = `${import.meta.env.BASE_URL}resume.pdf`
@@ -95,7 +131,7 @@ function App() {
 
   const nav = [
     ['Projects','projects'], ['Journey','experience'], ['Skills','skills'],
-    ['Education','education'], ['Achievements','achievements'], ['Contact','contact'],
+    ['Education','education'], ['Achievements','achievements'], ['Publications','publications'], ['Contact','contact'],
   ]
 
   return (
@@ -111,6 +147,7 @@ function App() {
           </button>
           <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
             {nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
+            <button className="nav-resume" onClick={() => { setMenuOpen(false); downloadResume() }}><Download size={15} /> Resume</button>
           </div>
         </nav>
       </header>
@@ -120,10 +157,11 @@ function App() {
           <div className="dust" aria-hidden="true">{[...Array(18)].map((_, i) => <i key={i} style={{ '--i': i, '--left': `${5 + i * 5}%`, '--top': `${8 + (i * 37) % 76}%` }} />)}</div>
           <div className="hero-inner">
             <div className="hero-copy">
-              <p className="eyebrow">Electronics & Communication Engineering</p>
+              <p className="eyebrow"><span className="live-dot" /> Electronics & Communication Engineering</p>
               <h1>Aishwarya <span>R S</span></h1>
               <p className="hero-subtitle">Embedded Systems <b>•</b> IoT <b>•</b> AI <b>•</b> Data Analytics <b>•</b> VLSI</p>
               <p className="hero-intro">Engineering connected systems and data-driven solutions at the intersection of hardware, intelligence, and real-world impact.</p>
+              <div className="hero-proof"><span>PORTFOLIO HIGHLIGHT</span><i /> Seven engineering projects <i /> Research & industry experience</div>
               <div className="hero-actions">
                 <a className="button primary" href="#projects">View Projects <ArrowDown size={17} /></a>
                 <button className="button secondary" onClick={downloadResume}><Download size={17} /> Download Resume</button>
@@ -142,6 +180,14 @@ function App() {
           </div>
         </section>
 
+        <section className="highlights section" aria-label="Portfolio highlights">
+          {[['07','Projects'],['06','Industry experiences'],['9.19','CGPA / 10.0'],['02','Publications']].map(([value,label], index) => (
+            <article className="highlight-card reveal" key={label} style={{ '--delay': `${index * 90}ms` }}>
+              <strong>{value}</strong><span>{label}</span>
+            </article>
+          ))}
+        </section>
+
         <section className="section profile-section" aria-labelledby="profile-heading">
           <div className="manuscript reveal">
             <div className="section-kicker"><BookOpen size={16} /> Professional Profile</div>
@@ -151,7 +197,7 @@ function App() {
         </section>
 
         <section className="section" id="projects" aria-labelledby="projects-heading">
-          <div className="section-heading">
+          <div className="section-heading reveal">
             <div><p className="section-kicker">Selected Work</p><h2 id="projects-heading">Featured Projects</h2></div>
             <div className="carousel-controls">
               <button onClick={() => scrollProjects(-1)} aria-label="Previous projects"><ArrowLeft /></button>
@@ -160,8 +206,8 @@ function App() {
           </div>
           <div className="project-carousel" ref={projectRef}>
             {projects.map((project, index) => (
-              <article className="project-card" key={project.title}>
-                <button className="project-open" onClick={() => setSelectedProject(project)} aria-label={`View details for ${project.title}`}>
+              <article className="project-card reveal" key={project.title}>
+                <button className="project-open" onClick={() => openProject(project)} aria-label={`View details for ${project.title}`}>
                   <div className={`project-art art-${index % 7}`}><span>{String(index + 1).padStart(2,'0')}</span><Cpu /></div>
                   <div className="project-content">
                     <div className="card-meta"><span>{project.category}</span><span>{project.status}</span></div>
@@ -177,10 +223,10 @@ function App() {
         </section>
 
         <section className="section" id="experience" aria-labelledby="experience-heading">
-          <div className="section-heading"><div><p className="section-kicker">Internships & Industry</p><h2 id="experience-heading">Engineering Journey</h2></div></div>
+          <div className="section-heading reveal"><div><p className="section-kicker">Internships & Industry</p><h2 id="experience-heading">Engineering Journey</h2></div></div>
           <div className="timeline">
             {experience.map((item) => (
-              <article className="timeline-item" key={`${item.company}-${item.period}`}>
+              <article className="timeline-item reveal" key={`${item.company}-${item.period}`}>
                 <div className="timeline-marker"><BriefcaseBusiness /></div>
                 <div className="timeline-card">
                   <div className="timeline-top"><div><p>{item.company}</p><h3>{item.role}</h3></div><time><CalendarDays size={15} /> {item.period}</time></div>
@@ -194,10 +240,10 @@ function App() {
         </section>
 
         <section className="section" id="skills" aria-labelledby="skills-heading">
-          <div className="section-heading"><div><p className="section-kicker">Capabilities</p><h2 id="skills-heading">Technical Skills</h2></div></div>
+          <div className="section-heading reveal"><div><p className="section-kicker">Capabilities</p><h2 id="skills-heading">Technical Skills</h2></div></div>
           <div className="skill-grid">
             {skillGroups.map(([name,, skills]) => (
-              <article className="skill-card" key={name}>
+              <article className="skill-card reveal" key={name}>
                 <h3>{name}</h3>
                 <div className="tag-row">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
               </article>
@@ -205,7 +251,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section split-section" id="education" aria-labelledby="education-heading">
+        <section className="section split-section reveal" id="education" aria-labelledby="education-heading">
           <div>
             <p className="section-kicker">Academic Foundation</p><h2 id="education-heading">Education</h2>
             <div className="education-list">
@@ -220,26 +266,26 @@ function App() {
         </section>
 
         <section className="section" id="achievements" aria-labelledby="achievements-heading">
-          <div className="section-heading"><div><p className="section-kicker">Recognition</p><h2 id="achievements-heading">Achievements</h2></div></div>
+          <div className="section-heading reveal"><div><p className="section-kicker">Recognition</p><h2 id="achievements-heading">Achievements</h2></div></div>
           <div className="achievement-grid">
             {achievements.map(([prize,title,place]) => (
-              <article key={title}><div className="award-icon"><Trophy /></div><span>{prize}</span><h3>{title}</h3><p>{place}</p></article>
+              <article className="reveal" key={title}><div className="award-icon"><Trophy /></div><span>{prize}</span><h3>{title}</h3><p>{place}</p></article>
             ))}
           </div>
         </section>
 
-        <section className="section publications" aria-labelledby="publications-heading">
-          <div className="section-heading"><div><p className="section-kicker">Research & Writing</p><h2 id="publications-heading">Publications</h2></div></div>
+        <section className="section publications" id="publications" aria-labelledby="publications-heading">
+          <div className="section-heading reveal"><div><p className="section-kicker">Research & Writing</p><h2 id="publications-heading">Publications</h2></div></div>
           <div className="publication-grid">
-            <article><span className="publication-type">Book Chapter</span><h3>Role of Probability and Statistics in Sports Analytics</h3><p>Engineering the Future – The Vital Role of Science</p><dl><div><dt>Published</dt><dd>May 2024</dd></div><div><dt>ISBN</dt><dd>978-93-340-5353-1</dd></div></dl><p>Presented at Sai Taranga 2K24 National Level Conference, SAIRAM College, Bangalore</p></article>
-            <article><span className="publication-type">Research Publication</span><h3>Road Accident Detection and Surveillance Techniques</h3><p>KRONIKA Journal · Volume 26 · Issue 11 · 2026</p><div className="authors">Vidhya S. · Aishwarya R. S. · Deva Dharshini K. · Dharani C.</div></article>
+            <article className="reveal"><span className="publication-type">Book Chapter</span><h3>Role of Probability and Statistics in Sports Analytics</h3><p>Engineering the Future – The Vital Role of Science</p><dl><div><dt>Published</dt><dd>May 2024</dd></div><div><dt>ISBN</dt><dd>978-93-340-5353-1</dd></div></dl><p>Presented at Sai Taranga 2K24 National Level Conference, SAIRAM College, Bangalore</p></article>
+            <article className="reveal"><span className="publication-type">Research Publication</span><h3>Road Accident Detection and Surveillance Techniques</h3><p>KRONIKA Journal · Volume 26 · Issue 11 · 2026</p><div className="authors">Vidhya S. · Aishwarya R. S. · Deva Dharshini K. · Dharani C.</div></article>
           </div>
         </section>
 
         <section className="section" aria-labelledby="certifications-heading">
           <div className="section-heading"><div><p className="section-kicker">Learning Record</p><h2 id="certifications-heading">Certifications</h2></div></div>
           <div className="cert-grid">
-            {certifications.map(([issuer,name,date]) => <article key={name}><Award /><div><span>{issuer}</span><h3>{name}</h3><time>{date}</time></div></article>)}
+            {certifications.map(([issuer,name,date], index) => <article className="reveal" key={name} style={{ '--delay': `${(index % 3) * 70}ms` }}><Award /><div><span>{issuer}</span><h3>{name}</h3><time>{date}</time></div></article>)}
           </div>
         </section>
 
@@ -247,16 +293,16 @@ function App() {
           <div>
             <p className="section-kicker">Community</p><h2 id="leadership-heading">Leadership & Activities</h2>
             <div className="activity-grid">
-              <article><span>2026 · Google</span><h3>Google Student Ambassador</h3></article>
-              <article><span>December 2023</span><h3>Secretary – LEAD Club</h3><p>Supported student engagement and English-speaking practice through leadership and communication activities.</p></article>
-              <article><span>September 2025 · IIT Bombay</span><h3>National Entrepreneurship Challenge</h3><p>Team Member</p></article>
-              <article><span>Innovation Initiatives</span><h3>TN-IMPACT & TN-WISE</h3><p>Participation in national innovation and women-in-technology initiatives.</p></article>
+              <article className="reveal"><span>2026 · Google</span><h3>Google Student Ambassador</h3></article>
+              <article className="reveal"><span>December 2023</span><h3>Secretary – LEAD Club</h3><p>Supported student engagement and English-speaking practice through leadership and communication activities.</p></article>
+              <article className="reveal"><span>September 2025 · IIT Bombay</span><h3>National Entrepreneurship Challenge</h3><p>Team Member</p></article>
+              <article className="reveal"><span>Innovation Initiatives</span><h3>TN-IMPACT & TN-WISE</h3><p>Participation in national innovation and women-in-technology initiatives.</p></article>
             </div>
           </div>
         </section>
 
         <section className="contact" id="contact" aria-labelledby="contact-heading">
-          <div className="contact-inner">
+          <div className="contact-inner reveal">
             <p className="section-kicker">Start a Conversation</p>
             <h2 id="contact-heading">Let’s build something meaningful.</h2>
             <p>Open to internships, engineering opportunities, and academic collaborations.</p>
@@ -274,9 +320,9 @@ function App() {
       <footer><p>© 2026 Aishwarya R S</p><a href="#top">Back to top <ArrowRight size={14} /></a></footer>
 
       {selectedProject && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null) }}>
+        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeProject() }}>
           <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X /></button>
+            <button className="modal-close" ref={modalCloseRef} onClick={closeProject} aria-label="Close project details"><X /></button>
             <p className="section-kicker">{selectedProject.category}</p>
             <h2 id="modal-title">{selectedProject.title}</h2>
             <p className="modal-status">{selectedProject.status}</p>
