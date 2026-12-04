@@ -157,31 +157,32 @@ function App() {
       <main>
         <section className="hero" id="top">
           <h2 className="sr-only">Home</h2>
-          <div className="library-shelves shelf-left" aria-hidden="true" />
-          <div className="library-shelves shelf-right" aria-hidden="true" />
-          <svg className="mountain-scene" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <svg className="lab-overlay" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             <defs>
-              <linearGradient id="mountain-fill" x1="0" x2="0.8" y1="0" y2="1">
-                <stop offset="0" stopColor="#526579" stopOpacity=".5" />
-                <stop offset="1" stopColor="#13251f" stopOpacity=".06" />
-              </linearGradient>
-              <linearGradient id="ridge-fill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="#1c352c" stopOpacity=".8" />
-                <stop offset="1" stopColor="#080b10" stopOpacity=".95" />
-              </linearGradient>
+              <radialGradient id="holo-glow">
+                <stop offset="0" stopColor="#54dff7" stopOpacity=".2" />
+                <stop offset="1" stopColor="#54dff7" stopOpacity="0" />
+              </radialGradient>
             </defs>
-            <path fill="url(#mountain-fill)" d="M520 820 725 456l86 114 155-302 106 174 163-274 98 144 128-103 139 225v386Z" />
-            <path fill="#d8d6c9" fillOpacity=".22" d="m966 268 46 174-47-51-38 31Zm269-100 71 140-68-42-42 41Zm226 51 59 105-69-30-35 42Z" />
-            <path fill="url(#ridge-fill)" d="m600 820 202-245 108 95 161-182 109 118 174-166 246 238v142Z" />
-            <path fill="#07100d" fillOpacity=".88" d="M0 620q136-108 279 1 98-78 199-10 135-122 268-8 168-75 287 3 127-102 269-10 142-88 298 17v207H0Z" />
-            <g fill="#f4d58a" opacity=".55">
-              <circle cx="991" cy="633" r="2" /><circle cx="1128" cy="604" r="2" />
-              <circle cx="1268" cy="655" r="2" /><circle cx="1412" cy="618" r="2" />
-              <circle cx="1054" cy="681" r="1.5" /><circle cx="1347" cy="689" r="1.5" />
+            <circle cx="1195" cy="365" r="310" fill="url(#holo-glow)" />
+            <g className="holo-rings" fill="none" stroke="#61ddf3">
+              <circle cx="1195" cy="365" r="210" strokeOpacity=".32" />
+              <circle cx="1195" cy="365" r="176" strokeOpacity=".2" strokeDasharray="3 11" />
+              <ellipse cx="1195" cy="365" rx="245" ry="92" strokeOpacity=".62" transform="rotate(-24 1195 365)" />
+              <ellipse cx="1195" cy="365" rx="245" ry="92" strokeOpacity=".3" transform="rotate(58 1195 365)" />
+              <path d="M1195 98v44m0 447v44m-267-268h44m447 0h44M1006 176l31 31m316 316 31 31m0-378-31 31m-316 316-31 31" strokeOpacity=".48" />
+              <path d="M1095 365h200m-100-100v200" strokeOpacity=".24" />
             </g>
-            <g className="distant-flight" fill="#060a0c">
-              <path d="M1120 282q17-6 28-23 4 15 16 22 17-17 37-22-9 19-25 31 16 8 34 8-20 13-40 5-11 13-30 15 8 8 20 12-24 2-38-11-15 4-28-3 15-6 24-16-12-5-18-18 10 5 20 0Z" />
-              <path d="M1322 348q12-4 20-16 3 11 12 16 12-12 26-15-6 13-18 22 12 5 24 5-14 9-28 4-8 9-21 11 6 6 14 8-17 2-27-8-11 3-20-2 11-4 17-12-9-3-13-13 7 4 14 0Z" />
+            <g className="holo-readouts" fill="none" stroke="#61ddf3" strokeWidth="1">
+              <path d="M841 257h137l34 34m285-125h134v70m-132 365h190v-64M901 525h121l36 36" />
+              <rect x="796" y="221" width="72" height="46" rx="3" />
+              <rect x="1391" y="139" width="98" height="55" rx="3" />
+              <rect x="1440" y="526" width="106" height="52" rx="3" />
+              <path d="M807 235h43m-43 9h31m-31 9h36m563-97h63m-63 9h43m-43 9h54m-40 378h70m-70 9h51m-51 9h60" />
+            </g>
+            <g className="holo-points" fill="#a5f2ff">
+              <circle cx="1030" cy="285" r="4" /><circle cx="1361" cy="242" r="3" />
+              <circle cx="1274" cy="525" r="4" /><circle cx="1044" cy="477" r="2.5" />
             </g>
           </svg>
           <div className="dust" aria-hidden="true">{[...Array(18)].map((_, i) => <i key={i} style={{ '--i': i, '--left': `${5 + i * 5}%`, '--top': `${8 + (i * 37) % 76}%` }} />)}</div>
@@ -281,18 +282,14 @@ function App() {
           </div>
         </section>
 
-        <section className="section split-section reveal" id="education" aria-labelledby="education-heading">
-          <div>
-            <p className="section-kicker">Academic Foundation</p><h2 id="education-heading">Education</h2>
-            <div className="education-list">
-              <article><div className="education-icon"><GraduationCap /></div><div><time>2023 – 2027</time><h3>B.E. Electronics & Communication Engineering</h3><p>Er. Perumal Manimekalai College of Engineering, Hosur</p><strong>CGPA: 9.19 / 10.0</strong></div></article>
-              <article><div className="education-icon"><BookOpen /></div><div><time>2021 – 2023</time><h3>Higher Secondary</h3><p>Maharishi Vidya Mandir, Hosur · CBSE</p><strong>76%</strong></div></article>
-            </div>
+        <section className="section reveal" id="education" aria-labelledby="education-heading">
+          <div className="section-heading">
+            <div><p className="section-kicker">Academic Foundation</p><h2 id="education-heading">Education</h2></div>
           </div>
-          <aside className="languages">
-            <p className="section-kicker">Languages</p><h2>Communication</h2>
-            {[['Tamil','Native'],['English','Fluent'],['Hindi','Proficient'],['Malayalam','Conversational']].map(([language,level]) => <div key={language}><span>{language}</span><em>{level}</em></div>)}
-          </aside>
+          <div className="education-list">
+            <article><div className="education-icon"><GraduationCap /></div><div><time>2023 – 2027</time><h3>B.E. Electronics & Communication Engineering</h3><p>Er. Perumal Manimekalai College of Engineering, Hosur</p><strong>CGPA: 9.19 / 10.0</strong></div></article>
+            <article><div className="education-icon"><BookOpen /></div><div><time>2021 – 2023</time><h3>Higher Secondary</h3><p>Maharishi Vidya Mandir, Hosur · CBSE</p><strong>76%</strong></div></article>
+          </div>
         </section>
 
         <section className="section" id="achievements" aria-labelledby="achievements-heading">
@@ -319,7 +316,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section split-section" id="leadership" aria-labelledby="leadership-heading">
+        <section className="section" id="leadership" aria-labelledby="leadership-heading">
           <div>
             <p className="section-kicker">Community</p><h2 id="leadership-heading">Leadership & Activities</h2>
             <div className="activity-grid">
