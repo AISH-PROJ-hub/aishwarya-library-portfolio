@@ -309,6 +309,20 @@ function App() {
                 <img src={`${import.meta.env.BASE_URL}profile.png`} alt="Portrait of Aishwarya R S" onError={(event) => { event.currentTarget.style.display = 'none'; event.currentTarget.nextElementSibling.style.display = 'grid' }} />
                 <div className="portrait-placeholder"><span>AR</span><small>Profile photo</small></div>
               </div>
+              <div className="portrait-highlights" role="group" aria-label="Portfolio highlights">
+                <div className="portrait-highlight">
+                  <FolderKanban size={16} aria-hidden="true" />
+                  <span><strong>{String(projects.length).padStart(2, '0')}</strong><small>Projects</small></span>
+                </div>
+                <div className="portrait-highlight">
+                  <Cpu size={16} aria-hidden="true" />
+                  <span><strong>{String(skillGroups.length).padStart(2, '0')}</strong><small>Technical Skills</small></span>
+                </div>
+                <div className="portrait-highlight">
+                  <Trophy size={16} aria-hidden="true" />
+                  <span><strong>{String(achievements.length).padStart(2, '0')}</strong><small>Achievements</small></span>
+                </div>
+              </div>
               <div className="folio">Engineering Portfolio · 2026</div>
             </div>
           </div>
